@@ -17,4 +17,4 @@ HOST: http://senz-senz-analyzer-poi-poiprob.daoapp.io/
 - Is Alive [/isAlive/]: 测试服务器是否 Alive的接口
 
 
-More details >>>
+[More details >>>](https://github.com/petchat/senz.analyzer.poi.poiprob/wiki/API-Blueprint)
