@@ -2,6 +2,11 @@ Welcome to the senz.analyzer.poi.poiprob wiki!
 
 模块功能
 ========
+提供基于`gmm`模型的poi服务
+- 底层算法：gmm 的初始化，训练以及分类。
+- 上层服务：根据请求的 `user_trace`(即经纬度点) 和 `user_id`，经过 [parserhub/pois/](http://api.trysenz.com/productivity/parserhub/pois/) 和 gmm 模型，推测用户当前最可能的地理位置的概率集合。
+
+其中，`parserhub/pois/`根据用户的历史数据和当前所处位置推测出用户当前所有可能的`poi labels = [hospital, home, office, estate]`; gmm 模型接受 `poi labels`，根据输入的timestamp推测出各 `poi label`对应的概率，最终输出概率集合。
 
 API Blueprint
 ========
