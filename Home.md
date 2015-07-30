@@ -8,6 +8,7 @@ Welcome to the senz.analyzer.poi.poiprob wiki!
 
 其中，`parserhub/pois/`根据用户的历史数据和当前所处位置推测出用户当前所有可能的`poi labels = [hospital, home, office, estate]`; gmm 模型接受 `poi labels`，根据输入的timestamp推测出各 `poi label`对应的概率，最终输出概率集合。
 
+
 API Blueprint
 ========
 FORMAT: 1A
@@ -21,5 +22,19 @@ HOST: http://senz-senz-analyzer-poi-poiprob.daoapp.io/
 - Location Probability [/locationprob/]: 推测用户将去 poi 的可能性
 - Is Alive [/isAlive/]: 测试服务器是否 Alive的接口
 
-
 [More details >>>](https://github.com/petchat/senz.analyzer.poi.poiprob/wiki/API-Blueprint)
+
+
+数据库说明
+=========
+### gmm 表
+- eventLabel: string, poi的类型
+- tag: string, 类似于 git branch 的概念，每次使用模型需要指定tag。详情请咨询: shixiang@petchat.io
+- params: object, 储存 gmm 的模型参数
+- description: string, 模型此次训练的 `commit message`
+- nIter: number, gmm 的最大迭代次数，详情请参考 [sklearn GMM n_iter][1]
+- nMix: number, gmm 的高斯模型的混合数量，详情请参考 [sklearn GMM n_components][1]
+- covarianceType: string, gmm 的协方差类型，一般选择`full`，详情请参考 [sklearn GMM covariance_type][1]
+- count: number, 该模型已接受训练的数据条数。
+
+[1]: http://scikit-learn.org/stable/modules/generated/sklearn.mixture.GMM.html
